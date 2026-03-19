@@ -1,0 +1,70 @@
+// 字体文件头部信息
+struct FONTDATAFILEHEADER
+{
+	BYTE					Magic[ 4 ] ;		// FNTF
+	WORD					Version ;			// 版本号
+	WORD					Padding ;
+	DWORD					ImageAddress ;		// 图像数据的起始偏移位
+	DWORD					MaxImageBytes ;		// 图像数据的最大大小
+	DWORD					CharaNum ;			// 字符信息数
+	DWORD					CharaExNum ;		// 字符信息中字符编码大于0x10000的字符数
+	FONTDATAFILEPRESSHEADER	Press ;				// 头部信息中的压缩部分
+} ;
+
+// 字体文件头部信息中的压缩部分
+struct FONTDATAFILEPRESSHEADER
+{
+	WORD					FontName[ 128 ] ;	// 字体名称( UTF-16LE ) - 256字节
+	FONTBASEINFO			BaseInfo ;			// 基本信息
+	BYTE					ImageBitDepth ;		// 图像位深度( DX_FONTIMAGE_BIT_1 等 )
+	BYTE					Padding[ 3 ] ;		// 3字节
+	DWORD					Padding2[ 16 ] ;	// 64字节
+} ;
+
+// 字体基本信息
+struct FONTBASEINFO (Version 0)
+{
+	WORD					FontThickness ;			// 字体粗细
+	WORD					FontSize ;				// 绘制的字体大小
+	WORD					FontHeight ;			// 绘制的字体的最大高度
+	WORD					FontAddHeight ;			// 为调整尺寸而增加的高度
+	BYTE					Italic ;				// 是否斜体(TRUE:斜体 FALSE:非斜体)
+	BYTE					Padding ;
+	WORD					MaxWidth ;				// 字体最大宽度
+	WORD					CharSet ;				// 字符集
+	WORD					CharCodeFormat ;		// 字符编码格式( 0xffff 无特别说明 )
+	DWORD					Padding2 ;
+} ; // 总计: 20字节
+
+struct FONTBASEINFO (Version 1)
+{
+	WORD					FontThickness ;			// 字体粗细
+	WORD					FontSize ;				// 绘制的字体大小
+	WORD					FontHeight ;			// 绘制的字体的最大高度
+	WORD					FontAddHeight ;			// 为调整尺寸而增加的高度
+	BYTE					Italic ;				// 是否斜体 (TRUE:斜体 FALSE:非斜体)
+	BYTE					Padding ;
+	WORD					MaxWidth ;				// 字体最大宽度
+	WORD					CharSet ;				// 字符集
+	WORD					CharCodeFormat ;		// Code Page
+	WORD					Ascent ;				// 从字形基线到顶部的高度
+	WORD					Padding2 ;
+	DWORD					KerningPairNum ;		// 字间距调整对的数量
+	DWORD					Padding3[ 10 ] ;		// 40字节
+} ; // 总计: 64字节
+
+// 缓存用字体单字符信息
+struct FONTDATAFILECHARADATA
+{
+	DWORD					CodeUnicode ;		// Unicode字符编码
+	BYTE					Press ;				// 是否压缩( 1:已压缩  0:未压缩 )
+	BYTE					Padding ;
+	short					DrawX ;				// 绘制字符图像的X坐标
+	short					DrawY ;				// 绘制字符图像的Y坐标
+	short					AddX ;				// 绘制下一个字符的相对X坐标
+	WORD					SizeX ;				// 字符的X尺寸
+	WORD					SizeY ;				// 字符的Y尺寸
+	DWORD					ImageAddress ;		// 图像数据存储的相对地址( FONTDATAFILEHEADER.ImageAddress 表示的相对地址为0 )
+	DWORD					ImagePitch ;		// 图像数据每行的字节数
+	DWORD					Padding2[ 2 ] ;     // 8字节
+} ; // 总计: 32字节

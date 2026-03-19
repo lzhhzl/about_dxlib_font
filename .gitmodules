@@ -1,0 +1,6 @@
+[submodule "archive/yumetodo-DxLib"]
+	path = archive/yumetodo-DxLib
+	url = https://github.com/yumetodo/DxLib.git
+[submodule "archive/darknesswind-DxLib"]
+	path = archive/darknesswind-DxLib
+	url = https://github.com/darknesswind/DxLib.git
